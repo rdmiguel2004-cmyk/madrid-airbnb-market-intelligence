@@ -1,6 +1,11 @@
 # Madrid Airbnb Market Intelligence
+<<<<<<< HEAD
 
 Proyecto de portfolio basado en Trabajo de Fin de Grado. Conserva el dashboard inicial y lo amplía con clustering K-Means/PCA, predicción con tres clasificadores, SHAP y simulación de escenarios.
+=======
+![Madrid skyline](assets/madrid-banner.jpg)
+Proyecto de portfolio basado en el Trabajo de Fin de Grado de Miguel Reguillo. Conserva el dashboard inicial y lo amplía con clustering K-Means/PCA, predicción con tres clasificadores, SHAP y simulación de escenarios.
+>>>>>>> e338ec6 (Add Madrid project banner)
 
 > **Datos:** `madrid.csv` se valida por coordenadas antes del análisis. El CSV local actual contiene 23.109 anuncios de Madrid. Los CSV y los runs de modelos generados se excluyen de Git; cada persona debe descargar sus propios datos de Inside Airbnb.
 
