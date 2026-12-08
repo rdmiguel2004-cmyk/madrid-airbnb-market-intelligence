@@ -1,0 +1,9 @@
+-r requirements.txt
+jupyterlab>=4.2,<5
+matplotlib>=3.8,<4
+seaborn>=0.13,<1
+xgboost==2.1.4
+geopy>=2.4,<3
+statsmodels>=0.14,<1
+folium>=0.17,<1
+requests>=2.32,<3

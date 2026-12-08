@@ -1,0 +1,21 @@
+# Local source data: do not publish listing-level records
+/madrid.csv
+/data/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit secrets and generated exports
+.streamlit/secrets.toml
+*.pkl
+*.joblib
+
+# Versioned local model runs; rebuild them from madrid.csv when needed
+/models/run-*/
+/models/.staging-*/
