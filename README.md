@@ -4,7 +4,7 @@
 
 🚀 **Live Demo:** [Open the interactive application](https://madrid-airbnb-market-intelligence-wkw4ndhcdhvf2bhnwift9u.streamlit.app/)
 
-> **Datos:** `madrid.csv` se valida por coordenadas antes del análisis. El CSV local actual contiene 23.109 anuncios de Madrid. Los CSV y los runs de modelos generados se excluyen de Git; cada persona debe descargar sus propios datos de Inside Airbnb.
+> **Datos:** `data/madrid.csv` (o, como alternativa, `madrid.csv` en la raíz) se valida por coordenadas antes del análisis. El CSV local actual contiene 23.109 anuncios de Madrid. Los CSV y los runs de modelos generados se excluyen de Git; cada persona debe descargar sus propios datos de Inside Airbnb.
 
 ## Estructura
 
@@ -14,6 +14,8 @@
 ├── data                      # Datos de Airbnb 
 ├── dashboard.py              # Dashboard inicial preservado como Executive Dashboard
 ├── pages/                    # Vistas multipágina
+├── data/
+│   └── madrid.csv            # Dataset local, excluido de Git
 ├── src/
 │   ├── market.py             # Validación geográfica y preparación del mercado
 │   ├── preprocessing.py      # Esquemas TFG y transformaciones reproducibles
@@ -36,7 +38,7 @@
 
 ## Inicio rápido
 
-Requiere Python 3.10 o posterior. En macOS instala el runtime OpenMP de XGBoost con Homebrew (`brew install libomp`).
+Requiere Python 3.10 o posterior. XGBoost necesita el runtime OpenMP `libomp` en macOS. En Apple Silicon se puede instalar con Homebrew (`brew install libomp`); en Intel, instala MacPorts y ejecuta `sudo port install libomp`.
 
 ```bash
 python3 -m venv .venv
@@ -45,14 +47,21 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-En macOS, si el entorno usa el `libomp` incluido en scikit-learn en lugar del de Homebrew:
+En Mac Intel con MacPorts, añade la ruta de `libomp` antes de iniciar Streamlit:
+
+```bash
+export DYLD_LIBRARY_PATH="/opt/local/lib/libomp${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+.venv/bin/python -m streamlit run app.py
+```
+
+Si el entorno usa el `libomp` incluido en scikit-learn:
 
 ```bash
 export DYLD_LIBRARY_PATH="$(.venv/bin/python -c 'import pathlib, sklearn; print(pathlib.Path(sklearn.__file__).parent / ".dylibs")')"
 .venv/bin/python -m streamlit run app.py
 ```
 
-La navegación conserva todas las vistas existentes y las agrupa en **Market Intelligence**, **Exploitation Intensity**, **Model Performance**, **Economic Performance Analyzer**, **Airbnb vs Residential**, **Scenario Simulator** y **Data Explorer**. También permite subir un CSV desde Executive Dashboard; las vistas avanzadas usan el archivo local `madrid.csv` junto a `app.py`. Para una única ejecución coherente entre páginas, usa ese archivo local.
+La navegación conserva todas las vistas existentes y las agrupa en **Market Intelligence**, **Exploitation Intensity**, **Model Performance**, **Economic Performance Analyzer**, **Airbnb vs Residential**, **Scenario Simulator** y **Data Explorer**. También permite subir un CSV desde Executive Dashboard; las vistas avanzadas usan el archivo local `data/madrid.csv` (o `madrid.csv` en la raíz si no existe el primero). Para una única ejecución coherente entre páginas, usa ese archivo local.
 
 El CSV requiere las variables de Inside Airbnb que usa el notebook, incluyendo `neighbourhood_cleansed`, `room_type`, `property_type`, `price`, `estimated_revenue_l365d`, `availability_365`, `latitude` y `longitude`, y los atributos de anfitrión y calidad. Las coordenadas se validan en Madrid.
 

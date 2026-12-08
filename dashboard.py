@@ -1,12 +1,15 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.market import DatasetValidationError, prepare_market_data, read_csv
+from src.market import (
+    DatasetValidationError,
+    local_madrid_csv_path,
+    prepare_market_data,
+    read_csv,
+)
 from src.economics import TARGET_INTERPRETATION_ES
 
 
@@ -72,7 +75,7 @@ with st.sidebar:
     st.divider()
     st.caption("Validación geográfica: coordenadas dentro del área de Madrid.")
 
-local_csv = Path(__file__).with_name("madrid.csv")
+local_csv = local_madrid_csv_path()
 file_bytes = uploaded_file.getvalue() if uploaded_file else None
 source_path = str(local_csv) if uploaded_file is None and local_csv.exists() else None
 local_signature = (

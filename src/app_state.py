@@ -13,7 +13,7 @@ from src.artifacts import (
     dataframe_fingerprint,
     load_latest_artifacts,
 )
-from src.market import prepare_market_data, read_csv
+from src.market import local_madrid_csv_path, prepare_market_data, read_csv
 from src.training import train_and_persist
 
 
@@ -53,9 +53,11 @@ def current_project_data(
     remove_outliers: bool = True,
     currency_factor: float = 0.85,
 ) -> pd.DataFrame:
-    path = Path(__file__).resolve().parents[1] / "madrid.csv"
+    path = local_madrid_csv_path()
     if not path.is_file():
-        raise FileNotFoundError("No se encuentra madrid.csv en la carpeta del proyecto.")
+        raise FileNotFoundError(
+            "No se encuentra data/madrid.csv ni madrid.csv en la raíz del proyecto."
+        )
     stat = path.stat()
     return load_project_data(
         str(path),

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import BinaryIO
 
 import numpy as np
@@ -53,6 +54,14 @@ AMENITIES = {
 
 class DatasetValidationError(ValueError):
     """Raised when a source file is incomplete or does not represent Madrid."""
+
+
+def local_madrid_csv_path() -> Path:
+    """Resolve the local Madrid CSV, preferring data/madrid.csv."""
+    project_root = Path(__file__).resolve().parents[1]
+    data_path = project_root / "data" / "madrid.csv"
+    root_path = project_root / "madrid.csv"
+    return data_path if data_path.is_file() else root_path
 
 
 def parse_numeric(values: pd.Series) -> pd.Series:
