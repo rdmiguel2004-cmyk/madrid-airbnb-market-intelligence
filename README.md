@@ -11,6 +11,7 @@
 ```text
 .
 ├── app.py                    # Aplicación interactiva Streamlit
+├── data                      # Datos de Airbnb 
 ├── dashboard.py              # Dashboard inicial preservado como Executive Dashboard
 ├── pages/                    # Vistas multipágina
 ├── src/
@@ -29,8 +30,6 @@
 │   ├── test_advanced_ml.py   # Pruebas ML, SHAP, clustering y artefactos
 │   └── test_economics.py     # Pruebas de costes, rentas y brechas de ingresos
 ├── AUDIT.md                  # Auditoría del TFG y propuesta técnica
-├── tfg_airbnb_madrid.ipynb   # Reconstrucción del trabajo original
-├── tfg (1).html              # Exportación HTML fuente
 ├── requirements.txt          # Dependencias de la aplicación
 └── requirements-notebook.txt # Dependencias adicionales del notebook
 ```
