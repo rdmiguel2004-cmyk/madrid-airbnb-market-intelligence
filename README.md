@@ -2,6 +2,8 @@
 
 ![Madrid skyline](assets/madrid.jpg)
 
+🚀 **Live Demo:** [Open the interactive application](https://madrid-airbnb-market-intelligence-wkw4ndhcdhvf2bhnwift9u.streamlit.app/)
+
 > **Datos:** `madrid.csv` se valida por coordenadas antes del análisis. El CSV local actual contiene 23.109 anuncios de Madrid. Los CSV y los runs de modelos generados se excluyen de Git; cada persona debe descargar sus propios datos de Inside Airbnb.
 
 ## Estructura
