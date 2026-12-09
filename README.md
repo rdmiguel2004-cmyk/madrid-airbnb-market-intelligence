@@ -15,7 +15,7 @@
 ├── dashboard.py              # Dashboard inicial preservado como Executive Dashboard
 ├── pages/                    # Vistas multipágina
 ├── data/
-│   └── madrid.csv            # Dataset local, excluido de Git
+│   └── madrid.csv            # Dataset local
 ├── src/
 │   ├── market.py             # Validación geográfica y preparación del mercado
 │   ├── preprocessing.py      # Esquemas TFG y transformaciones reproducibles
