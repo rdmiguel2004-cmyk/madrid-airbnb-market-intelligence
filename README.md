@@ -38,43 +38,11 @@
 
 ## Inicio rápido
 
-Requiere Python 3.10 o posterior. XGBoost necesita el runtime OpenMP `libomp` en macOS. En Apple Silicon se puede instalar con Homebrew (`brew install libomp`); en Intel, instala MacPorts y ejecuta `sudo port install libomp`.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
-
-En Mac Intel con MacPorts, añade la ruta de `libomp` antes de iniciar Streamlit:
-
-```bash
-export DYLD_LIBRARY_PATH="/opt/local/lib/libomp${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
-.venv/bin/python -m streamlit run app.py
-```
-
-Si el entorno usa el `libomp` incluido en scikit-learn:
-
-```bash
-export DYLD_LIBRARY_PATH="$(.venv/bin/python -c 'import pathlib, sklearn; print(pathlib.Path(sklearn.__file__).parent / ".dylibs")')"
-.venv/bin/python -m streamlit run app.py
-```
-
 La navegación conserva todas las vistas existentes y las agrupa en **Market Intelligence**, **Exploitation Intensity**, **Model Performance**, **Economic Performance Analyzer**, **Airbnb vs Residential**, **Scenario Simulator** y **Data Explorer**. También permite subir un CSV desde Executive Dashboard; las vistas avanzadas usan el archivo local `data/madrid.csv` (o `madrid.csv` en la raíz si no existe el primero). Para una única ejecución coherente entre páginas, usa ese archivo local.
 
 El CSV requiere las variables de Inside Airbnb que usa el notebook, incluyendo `neighbourhood_cleansed`, `room_type`, `property_type`, `price`, `estimated_revenue_l365d`, `availability_365`, `latitude` y `longitude`, y los atributos de anfitrión y calidad. Las coordenadas se validan en Madrid.
 
 En la primera ejecución, una página ML informa de que no existe un run compatible. Pulsa **Entrenar y guardar nueva versión** una sola vez. Se crea una carpeta inmutable `models/run-<fingerprint>-<fecha>-<id>/`; las ejecuciones anteriores no se sobrescriben. La app carga automáticamente el run cuyo fingerprint coincide con el dataset y las versiones principales de scikit-learn/XGBoost. Los artefactos incluyen los tres clasificadores, el scaler de Logística, el preprocesador y orden de features, K-Means, scaler, PCA, parámetros, métricas, versiones, fingerprint y matriz holdout para SHAP. XGBoost se guarda además en JSON nativo.
-
-Para preparar el entorno del notebook original:
-
-```bash
-python -m pip install -r requirements-notebook.txt
-jupyter lab tfg_airbnb_madrid.ipynb
-```
-
-El notebook recupera el código, texto renderizado, resultados, tablas e imágenes de la exportación HTML. Como esa exportación no contiene la fuente Markdown original, esas celdas conservan el HTML renderizado. La ejecución completa requiere el CSV original de Madrid; los resultados guardados en el notebook pertenecen a la exportación y no se recalculan automáticamente.
 
 ## Metodología
 
